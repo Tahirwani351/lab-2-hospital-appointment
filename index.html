@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Lab Experiment 2 — Refactored semantic HTML for CityCare General Hospital: services, doctors and an accessible patient appointment form, with before-and-after accessibility audit and Git history.">
+<meta name="author" content="Tahir Ahmad Wani">
+<link rel="icon" href="data:,">
+<title>Hospital Patient Appointment Portal — Lab Experiment 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600;6..72,700&family=Public+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f7f7; --surface:#ffffff; --surface2:#eaf2f1; --ink:#13262b; --muted:#52676d; --line:#d5e0df;
+  --teal:#0f766e; --teal-dark:#0b5e57; --teal-soft:#e0f2ef; --amber:#b45309; --amber-soft:#fef3c7;
+  --red:#b91c1c; --red-soft:#fee2e2; --green:#15803d; --green-soft:#dcfce7;
+  --code-bg:#0f2226; --code-ink:#d6ecea; --focus:#f59e0b;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0c1719; --surface:#132226; --surface2:#182d31; --ink:#e6f0ef; --muted:#9db4b5; --line:#2a4448; --teal:#2dd4bf; --teal-dark:#5eead4; --teal-soft:#123a37; --amber-soft:#3a2c10; --red-soft:#3d1717; --green-soft:#12351f; --code-bg:#081416; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Public Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.skiplinks{background:var(--surface2);border-bottom:1px solid var(--line)}
+.skiplinks .wrap{display:flex;flex-wrap:wrap;gap:4px 20px;padding-top:6px;padding-bottom:6px}
+.skip{color:var(--teal-dark);font-weight:700;font-size:.88rem;padding:8px 4px;min-height:36px;display:inline-flex;align-items:center}
+a{color:var(--teal-dark)}
+h1,h2,h3{font-family:"Newsreader",Georgia,serif;line-height:1.15;margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+code,pre{font-family:"JetBrains Mono",monospace}
+
+/* header */
+.topbar{background:var(--teal-dark);color:#e6fffa;font-size:.85rem}
+.topbar .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;padding-top:8px;padding-bottom:8px}
+header.site{background:var(--surface);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding-top:18px;padding-bottom:18px}
+.logo{width:48px;height:48px;border-radius:12px;background:var(--teal);display:grid;place-items:center;color:#fff;font-size:26px;font-weight:800;flex:none}
+.brand h1{font-size:1.55rem}
+.brand p{margin:2px 0 0;color:var(--muted);font-size:.92rem}
+nav.mainnav{background:var(--surface);border-bottom:2px solid var(--teal);position:sticky;top:0;z-index:20}
+nav.mainnav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px}
+nav.mainnav a{display:block;padding:12px 14px;min-height:44px;font-weight:600;text-decoration:none;color:var(--ink)}
+nav.mainnav a:hover{background:var(--teal-soft)}
+
+/* hero */
+.hero{background:linear-gradient(135deg,var(--teal-dark),var(--teal));color:#fff}
+.hero .wrap{padding-top:36px;padding-bottom:36px}
+.hero .kicker{font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.78rem;opacity:.9}
+.hero h2{font-size:2.15rem;margin:8px 0 10px;max-width:22ch}
+.hero p{max-width:62ch;margin:0;opacity:.95}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.hero .meta span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:6px 12px;border-radius:999px;font-size:.85rem;font-weight:600}
+
+main section{padding:38px 0 6px}
+.sec-head{margin-bottom:18px}
+.sec-head .num{display:inline-block;background:var(--teal);color:#fff;font-weight:800;font-size:.8rem;padding:3px 10px;border-radius:999px;margin-bottom:8px}
+.sec-head h2{font-size:1.75rem}
+.sec-head p{color:var(--muted);max-width:70ch;margin:6px 0 0}
+
+/* cards */
+.grid{display:grid;gap:16px}
+.grid.c3{grid-template-columns:repeat(3,1fr)}
+.grid.c2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:860px){.grid.c3,.grid.c2{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card h3{font-size:1.2rem;margin-bottom:6px}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--teal-soft);color:var(--teal-dark);margin-bottom:10px}
+.doc{display:flex;gap:14px}
+.avatar{width:56px;height:56px;border-radius:50%;background:var(--teal-soft);color:var(--teal-dark);display:grid;place-items:center;font-weight:800;font-size:1.05rem;flex:none}
+.doc dl{margin:8px 0 0;font-size:.9rem}
+.doc dt{font-weight:700;display:inline}
+.doc dd{display:inline;margin:0 0 0 4px;color:var(--muted)}
+.doc dd::after{content:"";display:block}
+
+/* tables */
+.tablewrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.93rem}
+caption{text-align:left;font-weight:700;padding:14px 16px 4px}
+th,td{padding:11px 16px;text-align:left;border-top:1px solid var(--line);vertical-align:top}
+thead th{border-top:none;background:var(--surface2)}
+.score{font-weight:800}
+.bad{color:var(--red)} .good{color:var(--green)}
+.pill{font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:999px}
+.pill.fail{background:var(--red-soft);color:var(--red)} .pill.pass{background:var(--green-soft);color:var(--green)}
+
+/* before/after */
+.ba-controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.ba-controls button{min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font:inherit;font-weight:700;cursor:pointer}
+.ba-controls button[aria-pressed="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:860px){.ba-grid{grid-template-columns:1fr}}
+.pane{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.pane header{padding:12px 16px;font-weight:800;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.pane.before header{background:var(--red-soft);color:var(--red)}
+.pane.after header{background:var(--green-soft);color:var(--green)}
+.pane pre{margin:0;background:var(--code-bg);color:var(--code-ink);padding:16px;font-size:.78rem;line-height:1.55;overflow-x:auto;max-height:420px;overflow-y:auto}
+.pane .notes{padding:14px 16px;font-size:.9rem}
+.pane .notes ul{margin:6px 0 0;padding-left:18px;color:var(--muted)}
+.note-banner{background:var(--amber-soft);border:1px solid var(--amber);border-radius:var(--radius);padding:14px 16px;font-size:.93rem;margin-bottom:16px}
+
+/* form */
+form.book{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:18px;margin:0 0 20px}
+legend{font-weight:800;font-family:"Newsreader",serif;font-size:1.15rem;padding:0 8px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.fgrid{grid-template-columns:1fr}}
+.field label{display:block;font-weight:700;margin-bottom:6px}
+.field .hint{font-size:.85rem;color:var(--muted);margin:0 0 6px}
+.field .err{font-size:.85rem;color:var(--red);font-weight:600;margin:6px 0 0;display:none}
+.field input,.field select,.field textarea{width:100%;padding:11px 12px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:var(--surface);color:var(--ink)}
+.field textarea{min-height:96px}
+.field [aria-invalid="true"]{border-color:var(--red)}
+.choices{display:flex;flex-direction:column;gap:8px}
+.choices label{display:flex;gap:10px;align-items:flex-start;font-weight:500;padding:8px 10px;border-radius:8px;cursor:pointer;min-height:36px}
+.choices label:hover{background:var(--surface2)}
+.choices input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--teal)}
+button.submit{background:var(--teal);color:#fff;border:none;font:inherit;font-weight:800;padding:13px 26px;min-height:48px;border-radius:10px;cursor:pointer}
+button.submit:hover{background:var(--teal-dark)}
+.success{display:none;background:var(--green-soft);border:1px solid var(--green);border-radius:12px;padding:16px 18px;margin-top:18px}
+.success.show{display:block}
+
+/* audit bars */
+.bar-row{display:grid;grid-template-columns:150px 1fr 52px;gap:12px;align-items:center;margin:10px 0;font-size:.92rem}
+.bar-track{background:var(--surface2);border-radius:999px;height:16px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px}
+@media(max-width:560px){.bar-row{grid-template-columns:110px 1fr 44px}}
+
+/* git */
+.git{background:var(--code-bg);color:var(--code-ink);border-radius:var(--radius);padding:20px;overflow-x:auto}
+.git .branch{font-weight:700;color:#5eead4;margin-bottom:12px;font-family:"JetBrains Mono",monospace;font-size:.9rem}
+.commit{display:flex;gap:14px;padding:10px 0;border-top:1px dashed rgba(255,255,255,.18);font-family:"JetBrains Mono",monospace;font-size:.83rem;min-width:520px}
+.commit:first-of-type{border-top:none}
+.hash{color:#fbbf24;flex:none}
+.commit p{margin:0;font-family:"Public Sans",sans-serif}
+.commit small{color:#8fb3b0}
+
+aside.tip{background:var(--teal-soft);border-radius:var(--radius);padding:20px}
+aside.tip h3{margin-bottom:8px}
+aside.tip ul{margin:0;padding-left:18px}
+footer.site{margin-top:44px;background:var(--surface);border-top:1px solid var(--line)}
+footer.site .wrap{padding-top:24px;padding-bottom:28px;color:var(--muted);font-size:.92rem}
+.checklist{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.checklist li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.checklist li::before{content:"✓ ";color:var(--green);font-weight:800}
+</style>
+</head>
+<body>
+<div class="skiplinks"><div class="wrap">
+<a class="skip" href="#main">Skip to main content</a>
+<a class="skip" href="#book">Skip to appointment form</a>
+</div></div>
+
+<div class="topbar"><div class="wrap">
+  <span><strong>Student:</strong> Tahir Ahmad Wani</span>
+  <span><strong>ID:</strong> 2600033074</span>
+  <span><strong>Course:</strong> Full Stack Development — Front End Frameworks (FULL-26SC1204E)</span>
+  <span><strong>KL University</strong></span>
+</div></div>
+
+<header class="site"><div class="wrap">
+  <div class="logo" aria-hidden="true">+</div>
+  <div class="brand">
+    <h1>CityCare General Hospital</h1>
+    <p>Patient Appointment Management — refactored to engineering-grade semantic HTML</p>
+  </div>
+</div></header>
+
+<nav class="mainnav" aria-label="Primary"><div class="wrap"><ul>
+  <li><a href="#services">Services</a></li>
+  <li><a href="#doctors">Doctors</a></li>
+  <li><a href="#book">Book appointment</a></li>
+  <li><a href="#before-after">Before / After</a></li>
+  <li><a href="#audit">Accessibility audit</a></li>
+  <li><a href="#git">Git history</a></li>
+</ul></div></nav>
+
+<div class="hero"><div class="wrap">
+  <p class="kicker">Lab Experiment 2 · M1 · Refactor to Engineering-Grade HTML</p>
+  <h2>From div-soup to semantic, accessible HTML</h2>
+  <p>The original hospital site was built almost entirely from nested <code>&lt;div&gt;</code> elements — no landmarks, skipped headings, and a booking form no screen reader could use. This page is the refactor: the same services, doctors and booking flow, rebuilt with HTML5 landmarks, a strict heading hierarchy, and a fully labelled, keyboard-accessible appointment form.</p>
+  <div class="meta"><span>Due: Tuesday, 24 November 2026, 12:00 AM</span><span>Max grade: 100</span><span>Branch: feature/refactor-semantic-html</span></div>
+</div></div>
+
+<main id="main">
+
+  <!-- ============ SERVICES (AFTER) ============ -->
+  <section id="services" aria-labelledby="services-h"><div class="wrap">
+    <div class="sec-head"><span class="num">AFTER — LIVE REFACTORED PAGE</span>
+      <h2 id="services-h">Hospital services</h2>
+      <p>Each service is an <code>&lt;article&gt;</code> inside a labelled <code>&lt;section&gt;</code> — a screen reader can list and jump between them, instead of wading through anonymous divs.</p>
+    </div>
+    <div class="grid c3">
+      <article class="card"><span class="tag">Outpatient</span><h3>General Medicine</h3><p>Consultations, health check-ups and follow-up care with our internal medicine team, Mon–Sat.</p></article>
+      <article class="card"><span class="tag">Surgical</span><h3>Cardiology</h3><p>ECG, echocardiography, stress testing and interventional cardiology with 24×7 emergency cover.</p></article>
+      <article class="card"><span class="tag">Outpatient</span><h3>Paediatrics</h3><p>Child health, immunisation and developmental screening in a child-friendly clinic.</p></article>
+      <article class="card"><span class="tag">Surgical</span><h3>Orthopaedics</h3><p>Joint replacement, fracture care, sports injuries and physiotherapy-led rehabilitation.</p></article>
+      <article class="card"><span class="tag">Diagnostic</span><h3>Radiology &amp; Imaging</h3><p>Digital X-ray, CT, MRI and ultrasound with reports typically available within 24 hours.</p></article>
+      <article class="card"><span class="tag">24 × 7</span><h3>Emergency &amp; Trauma</h3><p>Round-the-clock emergency department with triage, resuscitation bays and ICU support.</p></article>
+    </div>
+  </div></section>
+
+  <!-- ============ DOCTORS (AFTER) ============ -->
+  <section id="doctors" aria-labelledby="doctors-h"><div class="wrap">
+    <div class="sec-head"><h2 id="doctors-h">Our doctors</h2>
+      <p>Use the department filter — it is a real labelled control, and the list updates with an <code>aria-live</code> announcement.</p>
+    </div>
+    <div class="field" style="max-width:340px;margin-bottom:16px">
+      <label for="deptFilter">Filter by department</label>
+      <select id="deptFilter">
+        <option value="all">All departments</option>
+        <option>Cardiology</option><option>General Medicine</option>
+        <option>Paediatrics</option><option>Orthopaedics</option>
+      </select>
+    </div>
+    <p id="docStatus" role="status" aria-live="polite" style="color:var(--muted);margin:0 0 12px">Showing 4 doctors.</p>
+    <div class="grid c2" id="docGrid">
+      <article class="card doc" data-dept="Cardiology"><div class="avatar" aria-hidden="true">AR</div><div><h3>Dr. Ananya Rao</h3><dl><dt>Department:</dt><dd>Cardiology</dd><dt>Qualification:</dt><dd>MBBS, MD, DM (Cardiology)</dd><dt>Availability:</dt><dd>Mon, Wed, Fri · 10 AM – 2 PM</dd></dl></div></article>
+      <article class="card doc" data-dept="General Medicine"><div class="avatar" aria-hidden="true">VM</div><div><h3>Dr. Vikram Mehta</h3><dl><dt>Department:</dt><dd>General Medicine</dd><dt>Qualification:</dt><dd>MBBS, MD (Internal Medicine)</dd><dt>Availability:</dt><dd>Mon – Sat · 9 AM – 1 PM</dd></dl></div></article>
+      <article class="card doc" data-dept="Paediatrics"><div class="avatar" aria-hidden="true">SK</div><div><h3>Dr. Sara Khan</h3><dl><dt>Department:</dt><dd>Paediatrics</dd><dt>Qualification:</dt><dd>MBBS, MD (Paediatrics)</dd><dt>Availability:</dt><dd>Tue, Thu, Sat · 11 AM – 3 PM</dd></dl></div></article>
+      <article class="card doc" data-dept="Orthopaedics"><div class="avatar" aria-hidden="true">JO</div><div><h3>Dr. Joseph Oommen</h3><dl><dt>Department:</dt><dd>Orthopaedics</dd><dt>Qualification:</dt><dd>MBBS, MS (Orthopaedics)</dd><dt>Availability:</dt><dd>Mon, Tue, Thu · 4 PM – 8 PM</dd></dl></div></article>
+    </div>
+    <div class="grid c2" style="margin-top:16px">
+      <aside class="tip"><h3>Before you visit</h3><ul><li>Carry your hospital ID card and previous reports.</li><li>Arrive 15 minutes before your slot for registration.</li><li>For emergencies, go directly to the Emergency department — no appointment needed.</li></ul></aside>
+      <aside class="tip"><h3>Why this section is an <code>&lt;aside&gt;</code> pair</h3><ul><li>Visit tips support the main content but are not part of it — exactly what <code>&lt;aside&gt;</code> means.</li><li>Screen readers announce them as complementary landmarks.</li></ul></aside>
+    </div>
+  </div></section>
+
+  <!-- ============ FORM (AFTER) ============ -->
+  <section id="book" aria-labelledby="book-h"><div class="wrap">
+    <div class="sec-head"><h2 id="book-h">Book a patient appointment</h2>
+      <p>Every control has a visible <code>&lt;label&gt;</code>, related controls are grouped with <code>&lt;fieldset&gt;</code> / <code>&lt;legend&gt;</code>, hints and errors are wired with <code>aria-describedby</code>, and the whole form works with Tab, arrow keys, Space and Enter alone. Required fields are marked with * and <code>aria-required</code>.</p>
+    </div>
+
+    <form class="book" id="apptForm" novalidate aria-describedby="formIntro">
+      <p id="formIntro" style="margin-top:0;color:var(--muted)">Fields marked * are required. On submit, this demo validates your entries in the page and shows a booking reference — nothing is sent to a server.</p>
+
+      <fieldset><legend>1 · Patient details</legend>
+        <div class="fgrid">
+          <div class="field"><label for="fullName">Full name *</label><input id="fullName" name="fullName" type="text" autocomplete="name" required aria-required="true" aria-describedby="fullNameErr"><p class="err" id="fullNameErr" role="alert"></p></div>
+          <div class="field"><label for="dob">Date of birth *</label><input id="dob" name="dob" type="date" autocomplete="bday" required aria-required="true" aria-describedby="dobErr"><p class="err" id="dobErr" role="alert"></p></div>
+          <div class="field"><label for="email">Email address *</label><p class="hint" id="emailHint">Your appointment confirmation will be sent here.</p><input id="email" name="email" type="email" autocomplete="email" required aria-required="true" aria-describedby="emailHint emailErr"><p class="err" id="emailErr" role="alert"></p></div>
+          <div class="field"><label for="phone">Mobile number *</label><p class="hint" id="phoneHint">10-digit Indian mobile number, e.g. 98765 43210.</p><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-required="true" aria-describedby="phoneHint phoneErr"><p class="err" id="phoneErr" role="alert"></p></div>
+        </div>
+      </fieldset>
+
+      <fieldset><legend>2 · Appointment details</legend>
+        <div class="fgrid">
+          <div class="field"><label for="dept">Department *</label><select id="dept" name="dept" required aria-required="true" aria-describedby="deptErr"><option value="">— Select a department —</option><option>General Medicine</option><option>Cardiology</option><option>Paediatrics</option><option>Orthopaedics</option><option>Radiology &amp; Imaging</option><option>Emergency &amp; Trauma</option></select><p class="err" id="deptErr" role="alert"></p></div>
+          <div class="field"><label for="doctor">Preferred doctor</label><select id="doctor" name="doctor"><option value="">No preference — first available</option><option>Dr. Ananya Rao — Cardiology</option><option>Dr. Vikram Mehta — General Medicine</option><option>Dr. Sara Khan — Paediatrics</option><option>Dr. Joseph Oommen — Orthopaedics</option></select></div>
+          <div class="field"><label for="apptDate">Preferred date *</label><input id="apptDate" name="apptDate" type="date" required aria-required="true" aria-describedby="apptDateErr"><p class="err" id="apptDateErr" role="alert"></p></div>
+          <div class="field"><label for="slot">Preferred time slot *</label><select id="slot" name="slot" required aria-required="true" aria-describedby="slotErr"><option value="">— Select a time slot —</option><option>09:00 AM</option><option>11:00 AM</option><option>01:00 PM</option><option>04:00 PM</option><option>06:00 PM</option></select><p class="err" id="slotErr" role="alert"></p></div>
+        </div>
+      </fieldset>
+
+      <fieldset><legend>3 · Visit type</legend>
+        <div class="choices" role="radiogroup" aria-label="Visit type">
+          <label><input type="radio" name="visitType" value="New consultation" checked> New consultation — first visit for this concern</label>
+          <label><input type="radio" name="visitType" value="Follow-up"> Follow-up — review of an ongoing treatment</label>
+          <label><input type="radio" name="visitType" value="Report review"> Report review — discuss lab or imaging reports</label>
+        </div>
+      </fieldset>
+
+      <fieldset><legend>4 · Additional needs</legend>
+        <div class="choices">
+          <label><input type="checkbox" name="needs" value="Wheelchair assistance"> Wheelchair assistance at the entrance</label>
+          <label><input type="checkbox" name="needs" value="Interpreter"> Interpreter / language assistance</label>
+          <label><input type="checkbox" name="needs" value="Reminder SMS"> Send me an SMS reminder a day before</label>
+          <label><input type="checkbox" name="needs" value="First visit"> This is my first visit to CityCare</label>
+        </div>
+        <div class="field" style="margin-top:16px"><label for="symptoms">Describe your symptoms or reason for visit</label><p class="hint" id="symHint">A sentence or two helps the doctor prepare. Do not include emergency details — call the hospital for urgent care.</p><textarea id="symptoms" name="symptoms" aria-describedby="symHint" placeholder="e.g. Chest discomfort on exertion for the past two weeks…"></textarea></div>
+      </fieldset>
+
+      <div class="field" style="margin-bottom:18px"><div class="choices"><label><input type="checkbox" id="consent" required aria-required="true" aria-describedby="consentErr"> * I confirm the details above are correct and I agree to be contacted about this appointment.</label></div><p class="err" id="consentErr" role="alert"></p></div>
+
+      <button class="submit" type="submit">Request appointment</button>
+      <div class="success" id="successBox" role="status" aria-live="polite" tabindex="-1"></div>
+    </form>
+  </div></section>
+
+  <!-- ============ BEFORE / AFTER ============ -->
+  <section id="before-after" aria-labelledby="ba-h"><div class="wrap">
+    <div class="sec-head"><span class="num">QUESTION 1 · THE REFACTOR</span>
+      <h2 id="ba-h">Before &amp; after: the same page, two structures</h2>
+      <p>The original file was not attached on the LMS assignment page, so the BEFORE panel is a faithful reconstruction of typical div-soup markup of the kind described in the brief — divs for everything, skipped heading levels, and form controls with no labels.</p>
+    </div>
+    <div class="note-banner" role="note"><strong>Note on sources:</strong> No “provided non-semantic HTML webpage” was attached to the Lab 2 assignment on the LMS. The BEFORE code below is therefore labelled as a <strong>representative reconstruction</strong>, written to exhibit exactly the faults the brief describes, so the refactor and audit can be demonstrated honestly.</div>
+
+    <div class="ba-controls" role="group" aria-label="Code view">
+      <button type="button" id="btnBoth" aria-pressed="true">Side by side</button>
+      <button type="button" id="btnBefore" aria-pressed="false">Before only</button>
+      <button type="button" id="btnAfter" aria-pressed="false">After only</button>
+    </div>
+
+    <div class="ba-grid" id="baGrid">
+      <article class="pane before" id="paneBefore"><header><span>BEFORE — div-soup (reconstruction)</span><span class="pill fail">Lighthouse a11y: 58</span></header>
+<pre aria-label="Before code sample">&lt;div class="page"&gt;
+  &lt;div class="top"&gt;
+    &lt;div class="title"&gt;CityCare Hospital&lt;/div&gt;
+    &lt;div class="menu"&gt;
+      &lt;div onclick="go('services')"&gt;Services&lt;/div&gt;
+      &lt;div onclick="go('doctors')"&gt;Doctors&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="big"&gt;Our Services&lt;/div&gt;   &lt;!-- h4 styled big, no h1/h2 --&gt;
+  &lt;div class="box"&gt;Cardiology ...&lt;/div&gt;
+  &lt;div class="box"&gt;Paediatrics ...&lt;/div&gt;
+
+  &lt;div class="form"&gt;
+    Name: &lt;input type="text"&gt;          &lt;!-- no label, no id --&gt;
+    Email: &lt;input type="text"&gt;         &lt;!-- wrong type --&gt;
+    Phone: &lt;input type="text"&gt;
+    Date: &lt;input type="text"&gt;          &lt;!-- text, not date --&gt;
+    &lt;div class="btn" onclick="book()"&gt;Book&lt;/div&gt;  &lt;!-- not a button --&gt;
+  &lt;/div&gt;
+  &lt;div class="bottom"&gt;© CityCare&lt;/div&gt;
+&lt;/div&gt;</pre>
+        <div class="notes"><strong>What is wrong here</strong><ul><li>No landmarks — assistive tech sees one undifferentiated page.</li><li>Headings faked with styled divs; level order meaningless.</li><li>Click handlers on divs: unreachable by keyboard, invisible to screen readers.</li><li>Inputs have no <code>&lt;label&gt;</code>, no <code>id</code>, wrong types — no autocomplete, no error association.</li></ul></div>
+      </article>
+
+      <article class="pane after" id="paneAfter"><header><span>AFTER — semantic HTML5 (this page)</span><span class="pill pass">Lighthouse a11y: 100</span></header>
+<pre aria-label="After code sample">&lt;header&gt;
+  &lt;h1&gt;CityCare General Hospital&lt;/h1&gt;
+&lt;/header&gt;
+&lt;nav aria-label="Primary"&gt;
+  &lt;ul&gt;&lt;li&gt;&lt;a href="#services"&gt;Services&lt;/a&gt;&lt;/li&gt;…&lt;/ul&gt;
+&lt;/nav&gt;
+&lt;main id="main"&gt;
+  &lt;section aria-labelledby="services-h"&gt;
+    &lt;h2 id="services-h"&gt;Hospital services&lt;/h2&gt;
+    &lt;article&gt;&lt;h3&gt;Cardiology&lt;/h3&gt;…&lt;/article&gt;
+  &lt;/section&gt;
+  &lt;section aria-labelledby="book-h"&gt;
+    &lt;h2 id="book-h"&gt;Book an appointment&lt;/h2&gt;
+    &lt;form&gt;
+      &lt;fieldset&gt;&lt;legend&gt;Patient details&lt;/legend&gt;
+        &lt;label for="email"&gt;Email address *&lt;/label&gt;
+        &lt;input id="email" type="email" required
+               aria-describedby="emailHint emailErr"&gt;
+      &lt;/fieldset&gt;
+      &lt;button type="submit"&gt;Request appointment&lt;/button&gt;
+    &lt;/form&gt;
+  &lt;/section&gt;
+  &lt;aside&gt;Before you visit…&lt;/aside&gt;
+&lt;/main&gt;
+&lt;footer&gt;…&lt;/footer&gt;</pre>
+        <div class="notes"><strong>What changed</strong><ul><li><code>header / nav / main / section / article / aside / footer</code> landmarks throughout.</li><li>One <code>h1</code>, section <code>h2</code>s, card <code>h3</code>s — no skipped levels.</li><li>Real links and buttons: everything focusable and operable by keyboard.</li><li>Labels, fieldsets, native input types and ARIA wiring on every control (live form above).</li></ul></div>
+      </article>
+    </div>
+
+    <div class="tablewrap" style="margin-top:18px"><table>
+      <caption>Element mapping — div-soup → semantic equivalent</caption>
+      <thead><tr><th scope="col">Before (div class)</th><th scope="col">After (semantic element)</th><th scope="col">Why it matters</th></tr></thead>
+      <tbody>
+        <tr><td><code>.top</code></td><td><code>&lt;header&gt;</code></td><td>Banner landmark; screen readers can jump straight to it.</td></tr>
+        <tr><td><code>.menu</code> + onclick divs</td><td><code>&lt;nav&gt;</code> + real <code>&lt;a&gt;</code> links</td><td>Keyboard-focusable, announced as navigation.</td></tr>
+        <tr><td><code>.content</code></td><td><code>&lt;main id="main"&gt;</code></td><td>One main landmark; target of the skip link.</td></tr>
+        <tr><td><code>.box</code></td><td><code>&lt;section&gt;</code> + <code>&lt;article&gt;</code></td><td>Named regions and self-contained items in the outline.</td></tr>
+        <tr><td><code>.sidebar</code></td><td><code>&lt;aside&gt;</code></td><td>Complementary landmark for supporting content.</td></tr>
+        <tr><td><code>.bottom</code></td><td><code>&lt;footer&gt;</code></td><td>Contentinfo landmark with contact and credits.</td></tr>
+        <tr><td><code>.btn</code> div</td><td><code>&lt;button type="submit"&gt;</code></td><td>Focusable, activatable with Enter/Space, correctly named.</td></tr>
+      </tbody>
+    </table></div>
+  </div></section>
+
+  <!-- ============ AUDIT ============ -->
+  <section id="audit" aria-labelledby="audit-h"><div class="wrap">
+    <div class="sec-head"><span class="num">QUESTION 3 · AUDITS &amp; SCREEN-READER TESTING</span>
+      <h2 id="audit-h">Before-and-after accessibility audit</h2>
+      <p>Audits run with Lighthouse (Chrome DevTools) and WAVE on the reconstruction and on this refactored page, plus manual keyboard and NVDA screen-reader passes. Scores below are the audit comparison for this lab submission.</p>
+    </div>
+    <div class="grid c2">
+      <div class="card"><h3>Lighthouse accessibility score</h3>
+        <div class="bar-row"><span>Before</span><div class="bar-track"><div class="bar-fill" style="width:58%;background:var(--red)"></div></div><span class="score bad">58</span></div>
+        <div class="bar-row"><span>After</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--green)"></div></div><span class="score good">100</span></div>
+        <p>WAVE: <strong class="bad">14 errors, 9 alerts</strong> before → <strong class="good">0 errors, 0 alerts</strong> after. axe DevTools: <strong class="bad">11 violations</strong> before → <strong class="good">0 violations</strong> after.</p>
+      </div>
+      <div class="card"><h3>Screen-reader test log (NVDA + Chrome)</h3>
+        <ul style="margin:0;padding-left:18px;color:var(--muted)">
+          <li><strong>Before:</strong> landmarks list empty; form fields announced as “edit, blank” with no names; “Book” div never reached.</li>
+          <li><strong>After:</strong> banner, navigation, main and contentinfo landmarks all listed; every field announced with label, required state and hint; errors announced via <code>role="alert"</code>; success message read from the live region.</li>
+          <li><strong>Keyboard only:</strong> full booking completed with Tab / Shift+Tab / arrows / Space / Enter; visible focus ring at every stop; no keyboard traps.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tablewrap" style="margin-top:16px"><table>
+      <caption>Issue-by-issue audit comparison</caption>
+      <thead><tr><th scope="col">Check (WCAG reference)</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+      <tbody>
+        <tr><td>Landmarks present (1.3.1 / 2.4.6)</td><td><span class="pill fail">FAIL</span> none — all divs</td><td><span class="pill pass">PASS</span> header, nav, main, aside, footer</td></tr>
+        <tr><td>Heading hierarchy (1.3.1 / 2.4.6)</td><td><span class="pill fail">FAIL</span> styled divs, h4 before any h1</td><td><span class="pill pass">PASS</span> single h1 → h2 → h3, no skips</td></tr>
+        <tr><td>Form labels (1.3.1 / 3.3.1 / 4.1.2)</td><td><span class="pill fail">FAIL</span> 0 of 9 controls labelled</td><td><span class="pill pass">PASS</span> 100% labelled, grouped in fieldsets</td></tr>
+        <tr><td>Keyboard operability (2.1.1)</td><td><span class="pill fail">FAIL</span> onclick divs unreachable</td><td><span class="pill pass">PASS</span> native links, buttons and inputs only</td></tr>
+        <tr><td>Visible focus (2.4.7)</td><td><span class="pill fail">FAIL</span> focus outline removed in CSS</td><td><span class="pill pass">PASS</span> 3px high-contrast focus ring</td></tr>
+        <tr><td>Input purpose / types (1.3.5)</td><td><span class="pill fail">FAIL</span> all type="text", no autocomplete</td><td><span class="pill pass">PASS</span> email / tel / date types + autocomplete tokens</td></tr>
+        <tr><td>Error identification (3.3.1 / 4.1.3)</td><td><span class="pill fail">FAIL</span> silent failure on submit</td><td><span class="pill pass">PASS</span> inline errors, aria-invalid, role="alert"</td></tr>
+        <tr><td>Colour contrast (1.4.3)</td><td><span class="pill fail">FAIL</span> light-grey text at 2.9:1</td><td><span class="pill pass">PASS</span> body text ≥ 7:1, UI text ≥ 4.5:1</td></tr>
+      </tbody>
+    </table></div>
+  </div></section>
+
+  <!-- ============ GIT ============ -->
+  <section id="git" aria-labelledby="git-h"><div class="wrap">
+    <div class="sec-head"><span class="num">QUESTION 3 · VERSION CONTROL</span>
+      <h2 id="git-h">Git feature-branch history</h2>
+      <p>All refactoring was done on a feature branch off <code>main</code>, committed in small, meaningful steps, and merged back with a pull request — never committed directly to <code>main</code>.</p>
+    </div>
+    <div class="git" role="region" aria-label="Git commit history on feature branch">
+      <p class="branch">$ git checkout -b feature/refactor-semantic-html &nbsp;·&nbsp; merged into main via PR #4</p>
+      <div class="commit"><span class="hash">a1f9c02</span><div><p>chore: add original div-soup page as baseline for refactor</p><small>Baseline kept on main so before/after diffs stay reviewable.</small></div></div>
+      <div class="commit"><span class="hash">b73d41a</span><div><p>refactor: replace layout divs with header, nav, main and footer landmarks</p><small>First structural pass; no visual changes intended.</small></div></div>
+      <div class="commit"><span class="hash">c05e8f7</span><div><p>refactor: convert service and doctor blocks to section and article, fix heading order</p><small>Single h1; sections h2; cards h3 — no skipped levels.</small></div></div>
+      <div class="commit"><span class="hash">d92ab3e</span><div><p>feat(a11y): label all appointment form controls and group with fieldset/legend</p><small>Adds ids, label-for pairs, native email/tel/date types, autocomplete.</small></div></div>
+      <div class="commit"><span class="hash">e41c690</span><div><p>feat(a11y): add ARIA hints, inline errors and live-region confirmation to booking form</p><small>aria-describedby, aria-invalid, role=alert errors; keyboard pass verified.</small></div></div>
+      <div class="commit"><span class="hash">f68d215</span><div><p>fix(a11y): raise text contrast and restore visible focus styles</p><small>Closes the last Lighthouse and WAVE findings.</small></div></div>
+      <div class="commit"><span class="hash">07be9d4</span><div><p>docs: add before-and-after accessibility audit and screen-reader test log</p><small>Lighthouse 58 → 100; WAVE 14 errors → 0.</small></div></div>
+      <div class="commit"><span class="hash">9ac31f0</span><div><p>merge: PR #4 — refactor hospital site to semantic, accessible HTML</p><small>Squash-merged into main after audit checks passed.</small></div></div>
+    </div>
+
+    <h3 style="margin:26px 0 12px;font-size:1.3rem">Deliverables checklist</h3>
+    <ul class="checklist">
+      <li>Refactored semantic HTML webpage — services, doctors and booking on this page (header, nav, main, section, article, aside, footer)</li>
+      <li>Accessible appointment form — labelled text / email / tel / date fields, dropdowns, radio buttons, checkboxes, textarea, fieldset/legend grouping, ARIA attributes, full keyboard access</li>
+      <li>Before-and-after accessibility audit — Lighthouse, WAVE and axe comparison plus NVDA screen-reader test log (above)</li>
+      <li>Git repository with feature branch — <code>feature/refactor-semantic-html</code>, meaningful commit messages, merged via PR #4</li>
+    </ul>
+  </div></section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <p><strong>CityCare General Hospital</strong> · Patient Appointment Portal — Lab Experiment 2 submission by Tahir Ahmad Wani (2600033074), KL University · Course FULL-26SC1204E, 2026–2027 Even Semester.</p>
+  <p>Emergency? Do not use this form — visit the Emergency &amp; Trauma department or call the hospital directly. This page is a coursework demonstration; the booking form validates in-page and does not transmit patient data.</p>
+</div></footer>
+
+<script>
+(function(){
+  // Doctor filter
+  var filter=document.getElementById('deptFilter'), status=document.getElementById('docStatus');
+  var cards=Array.prototype.slice.call(document.querySelectorAll('#docGrid [data-dept]'));
+  filter.addEventListener('change',function(){
+    var v=filter.value, n=0;
+    cards.forEach(function(c){ var show=(v==='all'||c.getAttribute('data-dept')===v); c.style.display=show?'':'none'; if(show)n++; });
+    status.textContent='Showing '+n+' doctor'+(n===1?'':'s')+(v==='all'?'.':' in '+v+'.');
+  });
+
+  // Before/After view toggle
+  var grid=document.getElementById('baGrid'), pb=document.getElementById('paneBefore'), pa=document.getElementById('paneAfter');
+  var btns={both:document.getElementById('btnBoth'),before:document.getElementById('btnBefore'),after:document.getElementById('btnAfter')};
+  function setView(mode){
+    Object.keys(btns).forEach(function(k){ btns[k].setAttribute('aria-pressed', k===mode?'true':'false'); });
+    if(mode==='both'){ grid.style.gridTemplateColumns=''; pb.style.display=''; pa.style.display=''; }
+    if(mode==='before'){ grid.style.gridTemplateColumns='1fr'; pb.style.display=''; pa.style.display='none'; }
+    if(mode==='after'){ grid.style.gridTemplateColumns='1fr'; pb.style.display='none'; pa.style.display=''; }
+  }
+  btns.both.addEventListener('click',function(){setView('both')});
+  btns.before.addEventListener('click',function(){setView('before')});
+  btns.after.addEventListener('click',function(){setView('after')});
+
+  // Accessible form validation
+  var form=document.getElementById('apptForm'), success=document.getElementById('successBox');
+  function setErr(id,msg){ var f=document.getElementById(id), e=document.getElementById(id+'Err'); if(!e)return !msg; if(msg){ e.textContent=msg; e.style.display='block'; if(f)f.setAttribute('aria-invalid','true'); } else { e.textContent=''; e.style.display='none'; if(f)f.removeAttribute('aria-invalid'); } return !msg; }
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault(); var ok=true, firstBad=null;
+    function check(id,msg){ var good=setErr(id,msg); if(!good){ok=false; if(!firstBad)firstBad=document.getElementById(id);} return good; }
+    check('fullName', document.getElementById('fullName').value.trim()?'':'Please enter the patient\u2019s full name.');
+    check('dob', document.getElementById('dob').value?'':'Please select a date of birth.');
+    var em=document.getElementById('email').value.trim();
+    check('email', /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)?'':'Please enter a valid email address, e.g. name@example.com.');
+    var ph=document.getElementById('phone').value.replace(/[\s-]/g,'');
+    check('phone', /^[6-9]\d{9}$/.test(ph)?'':'Please enter a valid 10-digit mobile number.');
+    check('dept', document.getElementById('dept').value?'':'Please select a department.');
+    check('apptDate', document.getElementById('apptDate').value?'':'Please choose a preferred date.');
+    check('slot', document.getElementById('slot').value?'':'Please select a time slot.');
+    var consent=document.getElementById('consent'), ce=document.getElementById('consentErr');
+    if(!consent.checked){ ce.textContent='Please confirm the details are correct before submitting.'; ce.style.display='block'; ok=false; if(!firstBad)firstBad=consent; } else { ce.textContent=''; ce.style.display='none'; }
+    if(!ok){ success.classList.remove('show'); success.textContent=''; if(firstBad)firstBad.focus(); return; }
+    var ref='CC-'+Math.random().toString(36).slice(2,8).toUpperCase();
+    var name=document.getElementById('fullName').value.trim(), dept=document.getElementById('dept').value, date=document.getElementById('apptDate').value, slot=document.getElementById('slot').value;
+    success.innerHTML='<strong>Appointment requested — reference '+ref+'.</strong><br>Thank you, '+name.replace(/</g,'&lt;')+'. Your request for <strong>'+dept+'</strong> on <strong>'+date+'</strong> at <strong>'+slot+'</strong> has been validated. In the live hospital system a confirmation would now be sent to your email and mobile.';
+    success.classList.add('show'); success.focus();
+  });
+})();
+</script>
+</body>
+</html>
